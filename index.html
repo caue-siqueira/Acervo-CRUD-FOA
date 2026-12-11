@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acervo · Minha estante</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap row">
+<strong><svg width="30" height="30" viewBox="0 0 32 32" fill="#ddedb8" aria-hidden="true"><rect x="1" y="4" width="6" height="25" rx="1"/><rect x="10" y="1" width="6" height="28" rx="1"/><path d="M18 6l6-2 7 23-6 2z"/></svg>Acervo</strong>
+<small id="storage">Salvo neste navegador</small>
+</div></header>
+<main class="wrap">
+<div class="row intro"><h1>Minha estante</h1><button class="primary" id="new">＋ Novo livro</button></div>
+<div class="row tools">
+<nav aria-label="Filtrar por leitura"></nav>
+<div class="actions">
+<label class="search"><i data-icon="search"></i><input type="search" id="query" placeholder="Buscar título ou autor" aria-label="Buscar título ou autor"></label>
+<div class="toggle"><button data-view="grid" aria-label="Grade" aria-pressed="true"><i data-icon="grid"></i></button><button data-view="list" aria-label="Lista" aria-pressed="false"><i data-icon="list"></i></button></div>
+</div></div>
+<section id="books" aria-label="Livros"></section>
+<div id="empty" hidden><h2></h2><button id="reset" class="primary"></button></div>
+<p role="status" id="notice" hidden></p>
+</main>
+<dialog aria-labelledby="title"><form>
+<div class="row"><h2 id="title"></h2><button type="button" aria-label="Fechar" data-close>✕</button></div>
+<fieldset>
+<label>Título<input name="book" required maxlength="90" pattern=".*\S.*" placeholder="Nome do livro"></label>
+<label>Autor<input name="author" required maxlength="70" pattern=".*\S.*" placeholder="Nome do autor"></label>
+<label>Status de leitura<select name="status"><option>Quero ler</option><option>Lendo</option><option>Lido</option></select></label>
+<div>Capa</div><div id="covers"></div>
+</fieldset>
+<p id="warning"></p>
+<footer><button type="button" data-close>Cancelar</button><button class="primary" id="save"></button></footer>
+</form></dialog>
+</body></html>
